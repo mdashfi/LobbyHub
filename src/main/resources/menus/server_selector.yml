@@ -1,1 +1,52 @@
-
+# Any .yml in /plugins/LobbyHub/menus/ becomes a menu (id = file name).
+# Open with: /menu <id>  or action [MENU] <id>
+# Placeholders from PlaceholderAPI work in name/lore (e.g. %bungee_survival%).
+title: "&8Server Selector"
+rows: 3
+update: true                   # refresh placeholders every second while open
+open_actions:
+  - "[SOUND] block.chest.open;1;1"
+filler:
+  material: BLACK_STAINED_GLASS_PANE
+  name: " "
+items:
+  survival:
+    slot: 11
+    material: GRASS_BLOCK
+    name: "&a&lSurvival"
+    lore:
+      - "&7Classic survival gameplay."
+      - ""
+      - "&7Players: &f%bungee_survival%"
+      - "&eClick to join!"
+    actions:
+      - "[SOUND] ui.button.click;1;1"
+      - "[SERVER] survival"
+  skyblock:
+    slot: 13
+    material: SAND
+    name: "&e&lSkyblock"
+    lore:
+      - "&7Build your island in the sky."
+      - ""
+      - "&7Players: &f%bungee_skyblock%"
+      - "&eClick to join!"
+    actions:
+      - "[SERVER] skyblock"
+  minigames:
+    slot: 15
+    material: DIAMOND_SWORD
+    name: "&c&lMinigames"
+    lore:
+      - "&7Bedwars, Skywars and more."
+      - ""
+      - "&7Players: &f%bungee_minigames%"
+      - "&eClick to join!"
+    actions:
+      - "[SERVER] minigames"
+  close:
+    slot: 22
+    material: BARRIER
+    name: "&cClose"
+    actions:
+      - "[CLOSE]"
