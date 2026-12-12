@@ -1,0 +1,238 @@
+# ============================================================
+#  LobbyHub  -  all-in-one lobby plugin  (MC 1.20 -> 26.x)
+#  Colors: &a  and hex &#RRGGBB  |  PlaceholderAPI supported
+#  Internal placeholders: %player% %displayname% %world% %online% %max%
+#
+#  ACTIONS (used by items, menus, announcements, commands, launchpads):
+#   [MESSAGE] text          [BROADCAST] text       [TITLE] title;subtitle
+#   [ACTIONBAR] text        [SOUND] key;volume;pitch  (e.g. entity.player.levelup;1;1)
+#   [PLAYER] command        [CONSOLE] command      [SERVER] bungeeServerName
+#   [MENU] menuId           [CLOSE]                [GAMEMODE] survival
+#   [TELEPORT] spawn        [EFFECT] speed;10;1    [FIREWORK]
+#   [HIDER]  (toggle player hider)
+# ============================================================
+
+messages:
+  prefix: "&8[&bLobby&8] &7"
+  no_permission: "&cYou don't have permission to do that."
+  player_only: "&cOnly players can use this command."
+  unknown_player: "&cPlayer not found."
+  usage: "&cUsage: %usage%"
+  reloaded: "&aConfiguration reloaded."
+  spawn_set: "&aLobby spawn has been set."
+  teleported: "&aTeleported to the lobby."
+  gamemode_set: "&7Your gamemode is now &b%mode%&7."
+  gamemode_other: "&7Set &b%player%&7's gamemode to &b%mode%&7."
+  fly_on: "&aFly enabled."
+  fly_off: "&cFly disabled."
+  vanish_on: "&aYou are now vanished."
+  vanish_off: "&cYou are now visible."
+  chat_locked: "&cThe chat has been locked."
+  chat_unlocked: "&aThe chat has been unlocked."
+  chat_is_locked: "&cThe chat is currently locked."
+  chat_cleared: "&aChat cleared by &b%player%&a."
+  command_blocked: "&cThat command is blocked."
+  command_disabled: "&cThis command is disabled."
+  hider_hidden: "&cAll players are now hidden."
+  hider_shown: "&aAll players are now visible."
+  swear_blocked: "&cPlease do not swear!"
+  menu_not_found: "&cThat menu does not exist."
+  wdl_kick: "&cWorld downloaders are not allowed on this server."
+
+# ---------------- Join events ----------------
+join_events:
+  teleport_to_spawn: true
+  gamemode: "ADVENTURE"        # empty = don't change
+  heal: true
+  clear_chat: false
+  join_message: "&8[&a+&8] &7%player% joined the lobby"   # empty = hidden
+  quit_message: "&8[&c-&8] &7%player% left the lobby"     # empty = hidden
+  motd:
+    enabled: true
+    lines:
+      - ""
+      - "&b&lWelcome to the server, &f%player%&b&l!"
+      - "&7Use the compass to pick a game mode."
+      - ""
+  title:
+    enabled: true
+    title: "&b&lLOBBY"
+    subtitle: "&7Welcome, %player%"
+    fade_in: 10
+    stay: 60
+    fade_out: 10
+  sound:
+    enabled: true
+    name: "entity.player.levelup"
+    volume: 1.0
+    pitch: 1.0
+  firework:
+    enabled: false
+    colors: [RED, ORANGE, YELLOW]
+    type: BALL_LARGE
+    power: 0
+    flicker: true
+    trail: false
+
+# ---------------- Join items ----------------
+join_items:
+  enabled: true
+  clear_inventory: true
+  lock_items: true             # can't move/drop them (bypass: lobbyhub.items.bypass)
+  items:
+    server_selector:
+      slot: 4
+      material: COMPASS
+      name: "&b&lServer Selector &7(Right Click)"
+      lore:
+        - "&7Choose a game mode to play!"
+      glow: true
+      actions:
+        - "[MENU] server_selector"
+    player_hider:
+      slot: 8
+      material: BLAZE_ROD
+      name: "&e&lPlayer Hider &7(Right Click)"
+      lore:
+        - "&7Toggle other players' visibility."
+      actions:
+        - "[HIDER]"
+    # Create your own! Example:
+    # cosmetics:
+    #   slot: 0
+    #   material: CHEST
+    #   name: "&d&lCosmetics"
+    #   permission: ""            # optional
+    #   give_on_join: true
+    #   actions:
+    #     - "[PLAYER] cosmetics"
+
+# ---------------- Custom commands ----------------
+custom_commands:
+  discord:
+    aliases: [dc]
+    permission: ""
+    actions:
+      - "[MESSAGE] &9Join our Discord: &fdiscord.gg/yourserver"
+  servers:
+    aliases: [games]
+    actions:
+      - "[MENU] server_selector"
+
+# ---------------- Command manager ----------------
+command_manager:
+  # Disable commands of THIS plugin (names: gamemode, fly, vanish, lobby, ...)
+  disabled_commands: []
+
+# ---------------- Scoreboard ----------------
+scoreboard:
+  enabled: true
+  update_ticks: 20
+  title:                       # list = animated title
+    - "&b&lMY SERVER"
+    - "&3&lMY SERVER"
+  lines:                       # max 15
+    - "&7&m------------------"
+    - "&fPlayer: &b%player%"
+    - "&fOnline: &b%online%&7/&b%max%"
+    - ""
+    - "&fWorld: &b%world%"
+    - "&7&m------------------ "
+    - "&eplay.yourserver.net"
+
+# ---------------- Tablist ----------------
+tablist:
+  enabled: true
+  update_ticks: 40
+  header:
+    - "&b&lMY SERVER"
+    - "&7Welcome, &f%player%"
+  footer:
+    - "&7Online: &b%online%&7/&b%max%"
+    - "&eplay.yourserver.net"
+
+# ---------------- Announcements ----------------
+announcements:
+  enabled: true
+  interval: 120                # seconds
+  random: false
+  list:
+    discord:
+      actions:
+        - "[MESSAGE] &8&m--------------------------------"
+        - "[MESSAGE] &b&lDiscord &7- &fdiscord.gg/yourserver"
+        - "[MESSAGE] &8&m--------------------------------"
+        - "[SOUND] entity.experience_orb.pickup;1;1"
+    store:
+      actions:
+        - "[MESSAGE] &6&lStore &7- &fstore.yourserver.net"
+        - "[ACTIONBAR] &6Support the server!"
+
+# ---------------- Launchpads ----------------
+launchpad:
+  enabled: true
+  plate_material: STONE_PRESSURE_PLATE
+  block_below: ""              # optional, e.g. EMERALD_BLOCK (empty = any)
+  power: 2.0                   # forward speed
+  height: 1.0                  # upward speed
+  actions:
+    - "[SOUND] entity.firework_rocket.launch;1;1"
+
+# ---------------- Double jump ----------------
+double_jump:
+  enabled: true
+  power: 1.2
+  height: 0.9
+  sound: "entity.bat.takeoff"
+
+# ---------------- Anti World Downloader ----------------
+anti_world_downloader:
+  enabled: true
+  kick: false                  # true = kick users of WorldDownloader
+
+# ---------------- World settings (true = DISABLED) ----------------
+world_settings:
+  worlds: []                   # empty = all worlds, otherwise list of world names
+  disable_block_break: true    # bypass: lobbyhub.build
+  disable_block_place: true    # bypass: lobbyhub.build
+  disable_block_interact: true # bypass: lobbyhub.build
+  allowed_interact_blocks: []  # e.g. [OAK_DOOR, LEVER]
+  disable_fall_damage: true
+  disable_void_death: true     # teleports to spawn
+  disable_weather_change: true
+  disable_item_pickup: true
+  disable_item_drop: true
+  disable_player_pvp: true
+  disable_hunger_loss: true
+  disable_mob_spawning: true
+  disable_fire_spread: true
+  disable_block_burning: true
+  disable_death_messages: true
+  disable_leaf_decay: true
+
+# ---------------- Chat ----------------
+chat:
+  lock_on_start: false
+  clear_chat_lines: 100
+  anti_swear:
+    enabled: true
+    partial_match: false       # true = also catches words hidden inside other text
+    blocked_words:
+      - "fuck"
+      - "shit"
+      - "bitch"
+      - "asshole"
+      - "cunt"
+      - "dick"
+  command_blocker:
+    enabled: true
+    block_namespaced: true     # blocks /minecraft:xxx /bukkit:xxx etc.
+    blocked_commands:
+      - "pl"
+      - "plugins"
+      - "version"
+      - "ver"
+      - "about"
+      - "help"
+      - "?"
+      - "icanhasbukkit"

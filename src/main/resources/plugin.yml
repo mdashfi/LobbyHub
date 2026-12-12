@@ -1,1 +1,57 @@
+name: LobbyHub
+main: dev.lobbyhub.LobbyHub
+version: 1.0.0
+api-version: '1.20'
+description: All-in-one lobby / hub plugin
+softdepend: [PlaceholderAPI]
 
+commands:
+  lobbyhub:
+    description: Main plugin command (reload/help)
+    aliases: [lh]
+  lobby:
+    description: Teleport to the lobby spawn
+    aliases: [hub, spawn, l]
+  setlobby:
+    description: Set the lobby spawn
+    aliases: [setspawn, sethub]
+  gamemode:
+    description: Change gamemode
+    aliases: [gm]
+  fly:
+    description: Toggle fly
+  vanish:
+    description: Toggle vanish
+    aliases: [v]
+  lockchat:
+    description: Lock / unlock the chat
+  clearchat:
+    description: Clear the chat
+    aliases: [cc]
+  hologram:
+    description: Manage holograms (BETA)
+    aliases: [holo]
+  menu:
+    description: Open a custom menu
+
+permissions:
+  lobbyhub.*:
+    default: op
+    children:
+      lobbyhub.admin: true
+      lobbyhub.build: true
+      lobbyhub.items.bypass: true
+      lobbyhub.chat.bypass: true
+      lobbyhub.swear.bypass: true
+      lobbyhub.command.bypass: true
+      lobbyhub.gamemode: true
+      lobbyhub.gamemode.others: true
+      lobbyhub.fly: true
+      lobbyhub.fly.others: true
+      lobbyhub.vanish: true
+      lobbyhub.vanish.see: true
+      lobbyhub.lockchat: true
+      lobbyhub.clearchat: true
+      lobbyhub.setlobby: true
+      lobbyhub.hologram: true
+      lobbyhub.wdl.bypass: true
