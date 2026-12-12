@@ -13,5 +13,5 @@ jobs:
       - run: mvn -B clean package
       - uses: actions/upload-artifact@v4
         with:
-          name: LobbyHub
-          path: target/LobbyHub.jar
+          name: LobbyHub 1.0.0
+          path: target/*.jar
